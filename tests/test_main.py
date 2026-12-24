@@ -20,3 +20,26 @@ def test_health():
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_list_containers(monkeypatch):
+    from homelab_deploy import main
+
+    mock_containers = [
+        {
+            "name": "homelab-demo",
+            "status": "running",
+            "image": ["homelab-demo:dev"],
+        }
+    ]
+
+    monkeypatch.setattr(
+        main,
+        "list_running_containers",
+        lambda: mock_containers,
+    )
+
+    response = client.get("/containers")
+
+    assert response.status_code == 200
+    assert response.json() == mock_containers
