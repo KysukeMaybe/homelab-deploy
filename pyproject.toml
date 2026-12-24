@@ -1,0 +1,26 @@
+[project]
+name = "homelab-deploy"
+version = "0.1.0"
+description = "Self-hosted Docker deployment controller for my homelab"
+readme = "README.md"
+authors = [
+    { name = "Kysuke", email = "musab.sudirman@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+homelab-deploy = "homelab_deploy:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
